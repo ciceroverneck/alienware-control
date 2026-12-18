@@ -8,6 +8,8 @@ ventoinhas. Inspirada em
 (MIT), mas sem lm-sensors nem fancontrol: tudo passa pelo driver
 `alienware-wmi` do kernel, que já expõe os perfis do firmware (AWCC).
 
+![Menu da extensão no painel do GNOME Shell](docs/screenshot.png)
+
 ## Hardware usado
 
 | Fonte | O que dá | Observação |
