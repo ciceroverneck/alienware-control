@@ -1,0 +1,8 @@
+{
+  "uuid": "alienware-control@ciceroverneck",
+  "name": "Alienware Control",
+  "description": "Troca o perfil térmico do Alienware 16 Aurora (balanced, performance, quiet, full-speed) e mostra temperaturas, uso de CPU/GPU/memória e rotação das ventoinhas no painel.",
+  "shell-version": ["48", "49", "50", "51"],
+  "url": "https://github.com/ciceroverneck/alienware-control",
+  "version-name": "1.0"
+}

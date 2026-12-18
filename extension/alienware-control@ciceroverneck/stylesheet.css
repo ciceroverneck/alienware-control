@@ -1,0 +1,127 @@
+/* Panel button */
+.awc-panel-temp {
+  font-weight: bold;
+  font-feature-settings: "tnum";
+  padding-left: 4px;
+}
+
+/* Temperature ranges (panel label, values and bar fills) */
+.awc-cool { color: #57e389; }
+.awc-warm { color: #f8e45c; }
+.awc-hot { color: #ffa348; }
+.awc-critical { color: #f66151; }
+.awc-neutral { color: #99c1f1; }
+.awc-dim { color: #9a9996; }
+
+.awc-fill-cool { background-color: #33d17a; }
+.awc-fill-warm { background-color: #f6d32d; }
+.awc-fill-hot { background-color: #ff7800; }
+.awc-fill-critical { background-color: #e01b24; }
+.awc-fill-neutral { background-color: #62a0ea; }
+.awc-fill-fan { background-color: #c061cb; }
+
+/* Menu */
+.awc-menu {
+  min-width: 380px;
+}
+
+.awc-header {
+  spacing: 2px;
+}
+
+.awc-title {
+  font-weight: bold;
+  font-size: 1.1em;
+}
+
+.awc-subtitle {
+  font-size: 0.85em;
+  color: #9a9996;
+}
+
+.awc-profiles {
+  spacing: 6px;
+}
+
+.awc-profile-button {
+  padding: 8px 4px;
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.06);
+  min-width: 78px;
+  transition-duration: 150ms;
+}
+
+.awc-profile-button:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.awc-profile-button:insensitive {
+  color: #77767b;
+}
+
+.awc-profile-button.awc-profile-active {
+  background-color: #3584e4;
+  color: #ffffff;
+}
+
+.awc-profile-button.awc-profile-full-speed.awc-profile-active {
+  background-color: #c01c28;
+}
+
+.awc-profile-button.awc-profile-quiet.awc-profile-active {
+  background-color: #26a269;
+}
+
+.awc-profile-button.awc-profile-performance.awc-profile-active {
+  background-color: #e66100;
+}
+
+.awc-profile-box {
+  spacing: 4px;
+}
+
+.awc-profile-icon {
+  icon-size: 20px;
+}
+
+.awc-profile-label {
+  font-size: 0.85em;
+  font-weight: bold;
+}
+
+.awc-row {
+  spacing: 10px;
+}
+
+.awc-row-name {
+  width: 150px;
+}
+
+.awc-row-value {
+  min-width: 82px;
+  font-weight: bold;
+  font-feature-settings: "tnum";
+  text-align: right;
+}
+
+.awc-bar {
+  height: 8px;
+  width: 140px;
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.awc-bar-fill {
+  height: 8px;
+  border-radius: 4px;
+}
+
+.awc-footer {
+  font-size: 0.8em;
+  color: #9a9996;
+}
+
+.awc-warning {
+  font-size: 0.85em;
+  color: #f8e45c;
+}
