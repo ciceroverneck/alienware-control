@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC
+ "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>alienware-control</vendor>
+  <vendor_url>https://github.com/ciceroverneck/alienware-control</vendor_url>
+
+  <action id="io.github.ciceroverneck.alienware-control.set-profile">
+    <description>Change the Alienware thermal and fan profile</description>
+    <message>Authentication is required to change the thermal profile</message>
+    <icon_name>power-profile-balanced-symbolic</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/local/libexec/alienware-profile</annotate>
+  </action>
+</policyconfig>

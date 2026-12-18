@@ -1,0 +1,114 @@
+#!/bin/bash
+# alienware-profile: applies one of the four thermal profiles of the
+# Alienware 16 Aurora through the kernel's alienware-wmi driver.
+#
+#   alienware-profile set <balanced|performance|quiet|full-speed>
+#   alienware-profile get
+#
+# It runs as root through pkexec (polkit action
+# io.github.ciceroverneck.alienware-control.set-profile). It only writes
+# /sys/firmware/acpi/platform_profile and the fanN_boost attributes of the
+# alienware_wmi hwmon device, with values from a fixed table. Whenever a
+# write fails it falls back to balanced with boost 0 (firmware-managed fans).
+set -uo pipefail
+export PATH=/usr/bin:/bin
+umask 022
+
+readonly PROFILE_FILE=/sys/firmware/acpi/platform_profile
+readonly BOOST_MAX=255
+
+die() {
+	echo "alienware-profile: $*" >&2
+	exit 1
+}
+
+# Finds the hwmon directory registered by alienware-wmi (its hwmonN index
+# changes between boots).
+hwmon_dir() {
+	local d
+	for d in /sys/class/hwmon/hwmon*; do
+		if [[ -r "$d/name" && "$(<"$d/name")" == alienware_wmi ]]; then
+			echo "$d"
+			return 0
+		fi
+	done
+	return 1
+}
+
+boost_files() {
+	local dir
+	dir="$(hwmon_dir)" || return 0
+	compgen -G "$dir/fan[0-9]_boost" || true
+}
+
+write_value() {
+	local value="$1" file="$2"
+	printf '%s' "$value" >"$file" 2>/dev/null
+}
+
+set_boost() {
+	local value="$1" f ok=0
+	for f in $(boost_files); do
+		write_value "$value" "$f" || ok=1
+	done
+	return $ok
+}
+
+# Safe state: firmware-managed fan curves in the balanced profile.
+fallback() {
+	write_value balanced "$PROFILE_FILE"
+	set_boost 0
+}
+
+apply() {
+	local platform="$1" boost="$2" f
+	write_value "$platform" "$PROFILE_FILE" || return 1
+	[[ "$(<"$PROFILE_FILE")" == "$platform" ]] || return 1
+	set_boost "$boost" || return 1
+	for f in $(boost_files); do
+		[[ "$(<"$f")" == "$boost" ]] || return 1
+	done
+}
+
+current() {
+	local platform boost=0 f
+	platform="$(<"$PROFILE_FILE")" || die "cannot read $PROFILE_FILE"
+	for f in $(boost_files); do
+		(( $(<"$f") > boost )) && boost="$(<"$f")"
+	done
+	if [[ "$platform" == performance && "$boost" -ge "$BOOST_MAX" ]]; then
+		echo full-speed
+	else
+		echo "$platform"
+	fi
+}
+
+cmd="${1:-}"
+case "$cmd" in
+get)
+	current
+	exit 0
+	;;
+set) ;;
+*) die "usage: alienware-profile set <balanced|performance|quiet|full-speed> | get" ;;
+esac
+
+[[ $# -eq 2 ]] || die "usage: alienware-profile set <profile>"
+[[ $EUID -eq 0 ]] || die "must run as root (use pkexec)"
+[[ -w "$PROFILE_FILE" ]] || die "$PROFILE_FILE is not available (is alienware-wmi loaded?)"
+
+case "$2" in
+balanced) platform=balanced boost=0 ;;
+performance) platform=performance boost=0 ;;
+quiet) platform=quiet boost=0 ;;
+# Maximum fan speed: performance profile plus the full fan boost
+# (pwm = base + boost/255 * (max - base), so 255 drives the fans to max).
+full-speed) platform=performance boost=$BOOST_MAX ;;
+*) die "unknown profile: $2" ;;
+esac
+
+if ! apply "$platform" "$boost"; then
+	fallback
+	die "could not apply $2; restored balanced with automatic fans"
+fi
+echo "$2"
