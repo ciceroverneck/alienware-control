@@ -33,6 +33,10 @@ travar a máquina por instantes e brigam com o controle do firmware.
 | **Performance** | `performance` | 0 | limites de potência altos (e G-Mode, se o modelo tiver), curva do firmware |
 | **Full speed** | `performance` | 255 | ventoinhas no máximo: o driver aplica `pwm = base + boost/255 × (max − base)` |
 
+Medido na máquina (ociosa, 15 s após a troca): Quiet ~3100 RPM, Balanced
+~3100–3900, Performance ~3300–3600 e Full speed ~6200/5850 RPM (CPU/GPU,
+perto do `fan_max` de 6000). O boost funciona sem o perfil `custom`.
+
 As ventoinhas continuam sempre sob controle do firmware: o boost só soma
 rotação em cima da curva automática, nunca a reduz. O helper grava o boost
 explicitamente em todo perfil (0 fora do Full speed) e, se qualquer escrita
